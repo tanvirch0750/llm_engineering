@@ -12,9 +12,9 @@ export function ProjectOverview() {
           <Badge variant="outline">Markdown Output</Badge>
           <Badge variant="outline">Streaming Response</Badge>
         </div>
-        <CardTitle className="text-2xl">What this project does</CardTitle>
+        <CardTitle className="text-3xl">What this project does</CardTitle>
       </CardHeader>
-      <CardContent className="space-y-4 text-sm leading-7 text-foreground/85 md:text-base">
+      <CardContent className="space-y-4 text-base leading-8 text-foreground/85 md:text-lg">
         <p>
           This demo starts from public company website content. It first scrapes
           landing-page text and available links, then asks an LLM which links are

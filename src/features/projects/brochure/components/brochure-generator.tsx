@@ -15,22 +15,22 @@ function MarkdownPreview({ markdown }: { markdown: string }) {
     <ReactMarkdown
       components={{
         h1: ({ className, ...props }) => (
-          <h1 className={cn("text-3xl font-semibold tracking-tight", className)} {...props} />
+          <h1 className={cn("text-4xl font-semibold tracking-tight", className)} {...props} />
         ),
         h2: ({ className, ...props }) => (
-          <h2 className={cn("mt-8 text-2xl font-semibold tracking-tight", className)} {...props} />
+          <h2 className={cn("mt-8 text-3xl font-semibold tracking-tight", className)} {...props} />
         ),
         h3: ({ className, ...props }) => (
-          <h3 className={cn("mt-6 text-xl font-medium tracking-tight", className)} {...props} />
+          <h3 className={cn("mt-6 text-2xl font-medium tracking-tight", className)} {...props} />
         ),
         p: ({ className, ...props }) => (
-          <p className={cn("mt-4 leading-7 text-foreground/90", className)} {...props} />
+          <p className={cn("mt-4 text-lg leading-8 text-foreground/90", className)} {...props} />
         ),
         ul: ({ className, ...props }) => (
-          <ul className={cn("mt-4 list-disc space-y-2 pl-6", className)} {...props} />
+          <ul className={cn("mt-4 list-disc space-y-2 pl-6 text-lg leading-8", className)} {...props} />
         ),
         ol: ({ className, ...props }) => (
-          <ol className={cn("mt-4 list-decimal space-y-2 pl-6", className)} {...props} />
+          <ol className={cn("mt-4 list-decimal space-y-2 pl-6 text-lg leading-8", className)} {...props} />
         ),
         li: ({ className, ...props }) => <li className={cn("pl-1", className)} {...props} />,
         strong: ({ className, ...props }) => (
@@ -127,8 +127,8 @@ export function BrochureGenerator() {
     <section className="grid gap-6 xl:grid-cols-[420px_1fr]">
       <Card className="border border-border bg-card/85 xl:sticky xl:top-8 xl:h-fit">
         <CardHeader className="space-y-3">
-          <CardTitle className="text-2xl">Run live brochure generator</CardTitle>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <CardTitle className="text-3xl">Run live brochure generator</CardTitle>
+          <p className="text-base leading-7 text-muted-foreground">
             Enter company name and public website. Server scrapes site, selects
             useful links, then streams brochure into preview panel.
           </p>
@@ -136,7 +136,7 @@ export function BrochureGenerator() {
         <CardContent>
           <form className="space-y-5" onSubmit={handleSubmit}>
             <div className="space-y-2">
-              <label className="text-sm font-medium" htmlFor="companyName">
+              <label className="text-base font-medium" htmlFor="companyName">
                 Company name
               </label>
               <Input
@@ -149,7 +149,7 @@ export function BrochureGenerator() {
             </div>
 
             <div className="space-y-2">
-              <label className="text-sm font-medium" htmlFor="websiteUrl">
+              <label className="text-base font-medium" htmlFor="websiteUrl">
                 Website URL
               </label>
               <Input
@@ -180,7 +180,7 @@ export function BrochureGenerator() {
 
           <Separator className="my-5" />
 
-          <div className="space-y-2 text-sm leading-6">
+          <div className="space-y-2 text-base leading-7">
             <p className="font-medium">Status</p>
             <p className="text-muted-foreground">{status}</p>
             {error ? <p className="text-destructive">{error}</p> : null}
@@ -190,8 +190,8 @@ export function BrochureGenerator() {
 
       <Card className="border border-border bg-card/85">
         <CardHeader className="space-y-3">
-          <CardTitle className="text-2xl">Streaming brochure output</CardTitle>
-          <p className="text-sm leading-6 text-muted-foreground">
+          <CardTitle className="text-3xl">Streaming brochure output</CardTitle>
+          <p className="text-base leading-7 text-muted-foreground">
             Markdown preview updates as model returns content. Final result depends
             on public site content and your OpenAI API key.
           </p>
@@ -200,7 +200,7 @@ export function BrochureGenerator() {
           {deferredOutput ? (
             <MarkdownPreview markdown={deferredOutput} />
           ) : (
-            <div className="grid min-h-[360px] place-items-center border border-dashed border-border bg-background/60 p-8 text-center text-sm leading-6 text-muted-foreground">
+            <div className="grid min-h-[360px] place-items-center border border-dashed border-border bg-background/60 p-8 text-center text-base leading-7 text-muted-foreground">
               <p>Generated brochure will appear here.</p>
             </div>
           )}

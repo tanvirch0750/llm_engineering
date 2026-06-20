@@ -22,7 +22,7 @@ export function ProjectShell({
           <div className="space-y-4">
             <Link
               href="/"
-              className="text-sm uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
+              className="text-base uppercase tracking-[0.18em] text-muted-foreground transition-colors hover:text-foreground"
             >
               Back to portfolio
             </Link>
@@ -30,10 +30,10 @@ export function ProjectShell({
               {project.status}
             </Badge>
             <div className="space-y-3">
-              <h1 className="text-3xl font-semibold tracking-tight md:text-5xl">
+              <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
                 {project.title}
               </h1>
-              <p className="max-w-3xl text-base leading-7 text-muted-foreground md:text-lg">
+              <p className="max-w-3xl text-lg leading-8 text-muted-foreground md:text-xl">
                 {project.pageDescription}
               </p>
             </div>

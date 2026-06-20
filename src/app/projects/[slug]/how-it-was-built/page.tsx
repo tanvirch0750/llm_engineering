@@ -32,9 +32,9 @@ export default async function ProjectBuildPage({
             <Badge variant="secondary" className="w-fit uppercase tracking-[0.16em]">
               Architecture Review
             </Badge>
-            <CardTitle className="text-3xl">How this system works together</CardTitle>
+            <CardTitle className="text-4xl">How this system works together</CardTitle>
           </CardHeader>
-          <CardContent className="space-y-4 text-base leading-7 text-foreground/85">
+          <CardContent className="space-y-4 text-lg leading-8 text-foreground/85">
             <p>
               This page focuses on architecture, boundaries, execution flow, and
               engineering decisions behind project. Goal is to make implementation
@@ -48,10 +48,10 @@ export default async function ProjectBuildPage({
           {brochureBuildSections.map((section) => (
             <Card key={section.title} className="border border-border bg-card/85">
               <CardHeader>
-                <CardTitle className="text-2xl">{section.title}</CardTitle>
+                <CardTitle className="text-3xl">{section.title}</CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-sm leading-7 text-foreground/85 md:text-base">
+                <p className="text-base leading-8 text-foreground/85 md:text-lg">
                   {section.body}
                 </p>
               </CardContent>

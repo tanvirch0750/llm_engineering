@@ -11,10 +11,10 @@ export default function Home() {
 
         <section className="space-y-5">
           <div className="space-y-2">
-            <p className="text-sm font-medium uppercase tracking-[0.22em] text-muted-foreground">
+            <p className="text-base font-medium uppercase tracking-[0.22em] text-muted-foreground">
               Projects
             </p>
-            <h2 className="text-3xl font-semibold tracking-tight md:text-4xl">
+            <h2 className="text-4xl font-semibold tracking-tight md:text-5xl">
               Live demos in this portfolio
             </h2>
           </div>
