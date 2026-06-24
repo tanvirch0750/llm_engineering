@@ -28,7 +28,7 @@ export default async function ProjectPage({
   }
 
   return (
-    <ProjectShell project={project}>
+    <ProjectShell project={project} currentTab="demo">
       <ProjectOverview />
       <BrochureGenerator />
     </ProjectShell>

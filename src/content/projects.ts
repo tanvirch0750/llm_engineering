@@ -20,7 +20,7 @@ export const projects: ProjectEntry[] = [
     pageDescription:
       "Live company-research and brochure-generation system that combines scraping, link selection, and streamed markdown output in one focused workflow.",
     status: "Live Project",
-    stack: ["Next.js", "OpenAI", "Cheerio", "Streaming", "Markdown"],
+    stack: ["Open ai", "streaming", "cheerio", "next.js"],
   },
 ];
 

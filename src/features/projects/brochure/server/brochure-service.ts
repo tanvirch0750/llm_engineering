@@ -27,7 +27,7 @@ function getOpenAIClient() {
   return new OpenAI({ apiKey });
 }
 
-// Link-picking user prompt follows notebook prompt structure closely.
+// Link-picking user prompt
 async function getLinksUserPrompt(url: string) {
   const links = await fetchWebsiteLinks(url);
 
@@ -87,7 +87,7 @@ async function fetchPageAndRelevantLinks(url: string) {
   return result;
 }
 
-// Final brochure prompt truncates scraped context like original notebook.
+// Final brochure prompt truncates scraped context
 async function getBrochureUserPrompt({ companyName, url }: BrochureRequest) {
   const prompt = `
 You are looking at a company called: ${companyName}
@@ -100,7 +100,7 @@ ${await fetchPageAndRelevantLinks(url)}
   return prompt.slice(0, 5_000);
 }
 
-// Public stream function powers route handler and mirrors notebook streaming finale.
+// Public stream function powers route handler
 export async function streamBrochure(request: BrochureRequest) {
   const openai = getOpenAIClient();
   const userPrompt = await getBrochureUserPrompt(request);

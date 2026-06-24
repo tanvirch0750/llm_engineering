@@ -6,7 +6,7 @@ const REQUEST_HEADERS = {
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/117.0.0.0 Safari/537.36',
 };
 
-// Text cleanup keeps prompts compact and close to notebook truncation logic.
+// Text cleanup keeps prompts compact
 function normalizeText(value: string) {
   return value
     .replace(/\s*\n\s*/g, '\n')

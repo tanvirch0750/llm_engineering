@@ -1,30 +1,36 @@
-// Home hero sets context for portfolio before project grid.
+import Link from "next/link";
+
 export function PortfolioHero() {
   return (
-    <section className="grid gap-8 border border-border bg-card/80 p-8 shadow-[12px_12px_0_theme(colors.primary/.2)] md:grid-cols-[1.5fr_1fr] md:p-12">
-      <div className="space-y-5">
-        <p className="text-base font-medium uppercase tracking-[0.28em] text-muted-foreground">
-          LLM Project Portfolio
-        </p>
-        <h1 className="max-w-3xl text-5xl font-semibold tracking-tight text-balance md:text-7xl">
-          Small-to-medium LLM products, rebuilt as focused interactive demos.
+    <section className="flex flex-col items-center justify-center py-10 text-center">
+      <div className="mb-8 inline-block border-[3px] border-border bg-secondary px-4 py-2 text-sm font-black uppercase tracking-[0.2em] text-secondary-foreground shadow-[4px_4px_0_0_#111]">
+        TANVIR // LLM PROJECT PORTFOLIO
+      </div>
+      
+      <div className="flex flex-col items-center justify-center space-y-4">
+        <h1 className="text-6xl font-black uppercase tracking-tighter text-foreground sm:text-7xl md:text-8xl lg:text-9xl">
+          LLM
         </h1>
-        <p className="max-w-2xl text-lg leading-8 text-muted-foreground md:text-xl">
-          This site collects practical experiments in scraping, reasoning, content
-          generation, and workflow automation. Each project has its own live page,
-          separated code structure, and a dedicated build story.
-        </p>
+        <div className="rotate-[-2deg] border-[5px] border-border bg-primary px-8 py-3 shadow-[8px_8px_0_0_#111] transition-transform hover:rotate-0">
+          <span className="text-5xl font-black uppercase tracking-tighter text-primary-foreground sm:text-6xl md:text-7xl lg:text-8xl">
+            SHOWCASE
+          </span>
+        </div>
       </div>
 
-      <div className="grid content-start gap-4 border border-border bg-background/70 p-5">
-        <p className="text-base font-medium uppercase tracking-[0.2em] text-muted-foreground">
-          Portfolio Goals
-        </p>
-        <ul className="space-y-3 text-base leading-7 text-foreground/85">
-          <li>Show working LLM apps, not only screenshots.</li>
-          <li>Keep each project isolated for easier scaling.</li>
-          <li>Document how each build works under hood.</li>
-        </ul>
+      <p className="mx-auto mt-14 max-w-3xl text-xl font-bold leading-relaxed text-foreground/90">
+        Small-to-medium LLM products, rebuilt as focused interactive demos.
+        This site collects practical experiments in scraping, reasoning, content
+        generation, and workflow automation.
+      </p>
+
+      <div className="mt-12 flex flex-col gap-6 sm:flex-row">
+        <Link href="/projects" className="border-[4px] border-border bg-primary px-10 py-5 text-xl font-black uppercase tracking-wider text-primary-foreground shadow-[6px_6px_0_0_#111] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_0_#111]">
+          BROWSE PROJECTS
+        </Link>
+        <Link href="/" className="border-[4px] border-border bg-secondary px-10 py-5 text-xl font-black uppercase tracking-wider text-secondary-foreground shadow-[6px_6px_0_0_#111] transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[4px_4px_0_0_#111]">
+          GO TO MAIN WEBSITE
+        </Link>
       </div>
     </section>
   );

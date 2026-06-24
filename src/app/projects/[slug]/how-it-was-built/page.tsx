@@ -25,11 +25,11 @@ export default async function ProjectBuildPage({
   }
 
   return (
-    <ProjectShell project={project}>
+    <ProjectShell project={project} currentTab="build">
       <section className="grid gap-6">
-        <Card className="border border-border bg-card/85">
+        <Card>
           <CardHeader className="space-y-4">
-            <Badge variant="secondary" className="w-fit uppercase tracking-[0.16em]">
+            <Badge className="w-fit uppercase bg-primary text-primary-foreground tracking-widest">
               Architecture Review
             </Badge>
             <CardTitle className="text-4xl">How this system works together</CardTitle>
@@ -46,7 +46,7 @@ export default async function ProjectBuildPage({
 
         <div className="grid gap-6 md:grid-cols-2">
           {brochureBuildSections.map((section) => (
-            <Card key={section.title} className="border border-border bg-card/85">
+            <Card key={section.title}>
               <CardHeader>
                 <CardTitle className="text-3xl">{section.title}</CardTitle>
               </CardHeader>
