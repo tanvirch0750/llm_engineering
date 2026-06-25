@@ -3,12 +3,12 @@ import { notFound } from "next/navigation";
 import { ProjectShell } from "@/components/project-shell";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { getProjectBySlug } from "@/content/projects";
-import { brochureBuildSections } from "@/features/projects/brochure/content/how-it-was-built";
+import { getProjectBySlug, getProjectSlugs } from "@/content/projects";
+import { getProjectFeature } from "@/features/projects/project-registry";
 
 // Static params keep build-story route aligned with known project slugs.
 export function generateStaticParams() {
-  return [{ slug: "brochure-generator" }];
+  return getProjectSlugs();
 }
 
 // Build-story page documents architecture and source translation decisions.
@@ -19,8 +19,9 @@ export default async function ProjectBuildPage({
 }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  const feature = getProjectFeature(slug);
 
-  if (!project || slug !== "brochure-generator") {
+  if (!project || !feature) {
     notFound();
   }
 
@@ -45,7 +46,7 @@ export default async function ProjectBuildPage({
         </Card>
 
         <div className="grid gap-6 md:grid-cols-2">
-          {brochureBuildSections.map((section) => (
+          {feature.buildSections.map((section) => (
             <Card key={section.title}>
               <CardHeader>
                 <CardTitle className="text-3xl">{section.title}</CardTitle>

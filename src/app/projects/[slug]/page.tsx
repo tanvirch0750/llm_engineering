@@ -1,13 +1,13 @@
 import { notFound } from "next/navigation";
 
 import { getProjectBySlug } from "@/content/projects";
+import { getProjectSlugs } from "@/content/projects";
 import { ProjectShell } from "@/components/project-shell";
-import { BrochureGenerator } from "@/features/projects/brochure/components/brochure-generator";
-import { ProjectOverview } from "@/features/projects/brochure/components/project-overview";
+import { getProjectFeature } from "@/features/projects/project-registry";
 
 // Static params keep known portfolio routes explicit.
 export function generateStaticParams() {
-  return [{ slug: "brochure-generator" }];
+  return getProjectSlugs();
 }
 
 // Dynamic project page renders project-specific experience by slug.
@@ -18,19 +18,19 @@ export default async function ProjectPage({
 }) {
   const { slug } = await params;
   const project = getProjectBySlug(slug);
+  const feature = getProjectFeature(slug);
 
-  if (!project) {
+  if (!project || !feature) {
     notFound();
   }
 
-  if (slug !== "brochure-generator") {
-    notFound();
-  }
+  const OverviewComponent = feature.OverviewComponent;
+  const DemoComponent = feature.DemoComponent;
 
   return (
     <ProjectShell project={project} currentTab="demo">
-      <ProjectOverview />
-      <BrochureGenerator />
+      <OverviewComponent />
+      <DemoComponent />
     </ProjectShell>
   );
 }

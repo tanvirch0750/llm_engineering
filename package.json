@@ -6,10 +6,17 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "db:schema": "psql \"$DATABASE_URL\" -f src/features/projects/dispatch/content/supabase-schema.sql",
+    "db:seed": "psql \"$DATABASE_URL\" -f src/features/projects/dispatch/content/supabase-seed.sql",
+    "db:setup": "pnpm db:schema && pnpm db:seed",
+    "db:check": "psql \"$DATABASE_URL\" -c \"select now();\"",
+    "db:tables": "psql \"$DATABASE_URL\" -c \"select table_name from information_schema.tables where table_schema = 'public' order by table_name;\"",
+    "db:counts": "psql \"$DATABASE_URL\" -c \"select 'services' as table_name, count(*) as total from public.services union all select 'customers', count(*) from public.customers union all select 'technicians', count(*) from public.technicians union all select 'availability_slots', count(*) from public.availability_slots union all select 'bookings', count(*) from public.bookings union all select 'tickets', count(*) from public.tickets union all select 'policies', count(*) from public.policies;\""
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
+    "@supabase/supabase-js": "^2.108.2",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
