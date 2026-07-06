@@ -23,6 +23,17 @@ export const projects: ProjectEntry[] = [
     stack: ["Open ai", "streaming", "cheerio", "next.js"],
   },
   {
+    slug: "meeting-minutes-ai",
+    sourceFolder: "meeting-minutes-project",
+    title: "AI Meeting Minutes Generator",
+    shortDescription:
+      "Uploads meeting audio, transcribes it with OpenAI, and turns transcript into structured minutes, decisions, and action items.",
+    pageDescription:
+      "Audio-to-minutes workflow built for short-to-medium meetings. System accepts recorded audio, generates transcript on server, extracts structured meeting intelligence, and returns polished markdown minutes for review and export.",
+    status: "Live Project",
+    stack: ["OpenAI audio", "file upload", "structured JSON", "Next.js"],
+  },
+  {
     slug: "home-services-dispatch",
     sourceFolder: "dispatch-assistant-project",
     title: "Northline Home Services Dispatch Assistant",
