@@ -1,193 +1,231 @@
 # LLM Projects Portfolio
 
-Portfolio site for small-to-medium LLM applications built as live, interactive showcases.
+Multi-project AI portfolio built with Next.js.
 
-This repository is not a single demo. It is a structured Next.js application designed to host multiple LLM projects in one place, with consistent UI, isolated project code, and dedicated implementation writeups.
+This repository showcases three end-to-end LLM applications inside one shared product shell. Each project has its own route, isolated feature code, and dedicated build-story page so both non-technical viewers and engineers can understand what it does and how it works.
 
-## What This Project Is
+## Why This Repo Exists
 
-This app works as a portfolio platform for LLM products and experiments.
+Most AI demos show one prompt and one output.
 
-Each project in portfolio includes:
+This portfolio is different:
 
-- homepage card
-- dedicated project page
-- dedicated architecture/build page
-- isolated feature folder for project-specific code
+- each project demonstrates complete product workflow
+- each demo focuses on real user task, not only model output
+- server-side orchestration, validation, and UX are visible in code
+- architecture scales as more projects are added
 
-Goal is to make each showcase easy to understand for users, and easy to review for engineers.
+## Three Projects
 
-## Current Live Project
+### 1. AI Brochure Generator
 
-### AI Brochure Generator
+Turns public company website content into polished brochure markdown.
 
-`AI Brochure Generator` takes company name and public website URL, then builds markdown brochure in browser.
+**What user does**
 
-System does not rely on static sample output. It runs full workflow live:
+- enters company name
+- enters public website URL
 
-1. user submits company name and website
-2. server scrapes landing page and outbound links
-3. smaller model selects most relevant company pages
-4. server scrapes selected pages
-5. brochure model generates final markdown brochure
-6. response streams into UI as content is generated
+**What system does**
 
-This creates practical end-to-end demo of scraping, prompt orchestration, model routing, and streamed AI output.
+1. validates input
+2. scrapes landing page and available links
+3. uses smaller model to select most relevant company pages
+4. scrapes selected pages
+5. uses second model to write brochure
+6. streams markdown response into UI live
 
-## How Brochure Generator Works
+**What user gets**
 
-### Request Flow
+- generated brochure in markdown
+- progressive streaming preview while model responds
 
-```text
-User Form
-  -> POST /api/projects/brochure-generator
-  -> input validation
-  -> scrape landing page + links
-  -> OpenAI link-selection pass
-  -> scrape selected pages
-  -> OpenAI brochure-generation pass
-  -> stream markdown response
-  -> render live preview in client
-```
+**What this project demonstrates**
 
-### Runtime Responsibilities
+- web scraping and content cleaning
+- multi-step prompt orchestration
+- model routing by task type
+- streamed AI response with `ReadableStream`
+- server-only secret handling
 
-Client side:
+**Project routes**
 
-- captures form input
-- starts request
-- supports cancellation
-- reads streamed response
-- renders markdown preview progressively
+- Demo: `/projects/brochure-generator`
+- Build page: `/projects/brochure-generator/how-it-was-built`
+- API: `/api/projects/brochure-generator`
 
-Server side:
+---
 
-- validates request payload
-- fetches website content
-- normalizes and filters links
-- assembles prompt context
-- calls OpenAI models
-- streams generated brochure back to browser
+### 2. AI Meeting Minutes Generator
 
-### Model Strategy
+Turns uploaded meeting audio into transcript, summary, decisions, risks, and action items.
 
-Brochure Generator uses two-step model orchestration instead of one large call.
+**What user does**
 
-- `gpt-5-nano` handles structured link selection
-- `gpt-4.1-mini` handles final brochure generation
+- uploads recorded meeting audio file
 
-This split keeps cheaper classification work separate from richer content generation, reduces irrelevant context, and keeps output more controlled.
+**What system does**
 
-### Streaming Design
+1. validates audio type and file size
+2. sends audio to OpenAI transcription model
+3. sends transcript into second extraction step
+4. returns structured meeting intelligence in strict JSON
+5. builds exportable markdown on server
+6. renders minutes, action items, and transcript in separate UI panels
 
-Response is streamed from route handler using `ReadableStream`.
+**What user gets**
 
-Benefits:
+- full transcript
+- structured meeting minutes
+- action item review
+- copyable and downloadable markdown
 
-- faster perceived performance
-- immediate user feedback
-- browser updates while generation is in progress
-- OpenAI key stays on server
+**What this project demonstrates**
 
-## Architecture
+- file upload handling in Next.js route handlers
+- audio transcription workflow
+- JSON-first LLM extraction design
+- clean transformation from structured data to markdown
+- product-oriented review UI instead of raw response dump
 
-Repository is organized to support multiple independent LLM projects without coupling everything into route files.
+**Project routes**
 
-### Design Principles
+- Demo: `/projects/meeting-minutes-ai`
+- Build page: `/projects/meeting-minutes-ai/how-it-was-built`
+- API: `/api/projects/meeting-minutes-ai`
 
-- registry-driven project discovery
-- shared portfolio shell and reusable UI
-- feature-isolated project implementation
-- server-only secrets and model calls
-- streaming-first UX where useful
+---
 
-### Main Layers
+### 3. Northline Home Services Dispatch Assistant
 
-- `src/app/`: application routes, dynamic project pages, API routes
-- `src/components/`: shared UI used across portfolio
-- `src/content/`: project registry and static metadata
-- `src/features/projects/`: isolated project implementations
+AI operations copilot for home-services scheduling, support, and voice replies.
 
-## Folder Structure
+**What user does**
 
-```text
-src/
-  app/
-    api/
-      projects/
-        brochure-generator/
-          route.ts
-    projects/
-      [slug]/
-        page.tsx
-        how-it-was-built/
-          page.tsx
-    globals.css
-    layout.tsx
-    page.tsx
-  components/
-    portfolio-hero.tsx
-    project-card.tsx
-    project-shell.tsx
-    ui/
-  content/
-    projects.ts
-  features/
-    projects/
-      brochure/
-        components/
-          brochure-generator.tsx
-          project-overview.tsx
-        content/
-          how-it-was-built.ts
-        server/
-          brochure-service.ts
-          prompts.ts
-          scraper.ts
-          types.ts
-```
+- chats with dispatch assistant in browser
+- can ask to book, reschedule, cancel, or support customer jobs
+
+**What system does**
+
+1. validates conversation payload
+2. sends conversation and tool definitions to OpenAI
+3. executes requested tools on server
+4. reads and writes operational data in Supabase
+5. loops until assistant finishes final response
+6. optionally generates spoken voice reply
+7. shows tool trace, latest artifacts, bookings, and tickets in UI
+
+**What user gets**
+
+- final assistant response
+- visible tool execution trace
+- latest customer, booking, service, availability, policy, or ticket artifacts
+- optional generated audio reply
+
+**What this project demonstrates**
+
+- LLM tool calling loop
+- safe server-owned write operations
+- Supabase integration for live business data
+- operational dashboard patterns
+- multimodal reply with text + voice
+- reviewer-friendly traceable AI UX
+
+**Project routes**
+
+- Demo: `/projects/home-services-dispatch`
+- Build page: `/projects/home-services-dispatch/how-it-was-built`
+- API POST: `/api/projects/home-services-dispatch`
+- API GET: `/api/projects/home-services-dispatch`
+
+## At-a-Glance Comparison
+
+| Project | Input | AI Workflow | Output |
+| --- | --- | --- | --- |
+| AI Brochure Generator | Company name + website URL | Scrape -> select links -> generate brochure -> stream | Markdown brochure |
+| AI Meeting Minutes Generator | Meeting audio file | Transcribe -> extract structured minutes -> build markdown | Transcript + minutes + action items |
+| Dispatch Assistant | Natural-language chat request | Tool calling -> Supabase reads/writes -> final reply -> optional TTS | Reply + trace + ops data + voice |
+
+## Architecture Overview
+
+This repo is one Next.js app, but each project is isolated enough to stay understandable.
+
+### Main layers
+
+- `src/app/`
+  Application routes, API handlers, and dynamic project pages.
+- `src/components/`
+  Shared UI used across portfolio shell.
+- `src/content/projects.ts`
+  Central metadata registry for homepage cards and project routes.
+- `src/features/projects/project-registry.ts`
+  Connects each slug to its overview component, live demo component, and build-page content.
+- `src/features/projects/brochure/`
+  Brochure Generator feature code.
+- `src/features/projects/meeting-minutes/`
+  Meeting Minutes feature code.
+- `src/features/projects/dispatch/`
+  Dispatch Assistant feature code.
+
+### Project structure pattern
+
+Each project follows same general shape:
+
+- `components/` for project UI
+- `server/` for orchestration, prompts, validation, and model calls
+- `content/` for build-story content and project-specific docs/assets
+
+That pattern keeps portfolio additive. New projects can be plugged in without mixing all logic into shared route files.
 
 ## Key Files
 
-### Portfolio Platform
+### Portfolio platform
 
 - `src/content/projects.ts`
-  Project registry for homepage cards and dynamic routes.
-
+  Project metadata for cards and dynamic routes.
+- `src/features/projects/project-registry.ts`
+  Maps project slug to React components and build sections.
 - `src/app/page.tsx`
-  Portfolio homepage with heading and project grid.
-
+  Homepage entry.
+- `src/app/projects/page.tsx`
+  All-project showcase grid.
 - `src/app/projects/[slug]/page.tsx`
-  Dynamic project page entry point.
-
+  Dynamic project page.
 - `src/app/projects/[slug]/how-it-was-built/page.tsx`
-  Architecture/build page for each project.
+  Per-project build-story page.
 
 ### Brochure Generator
 
 - `src/app/api/projects/brochure-generator/route.ts`
-  Streaming API endpoint for brochure generation.
-
 - `src/features/projects/brochure/components/brochure-generator.tsx`
-  Client-side form, request lifecycle, cancellation, and streamed markdown rendering.
-
 - `src/features/projects/brochure/server/brochure-service.ts`
-  Main orchestration layer for scraping, link selection, and brochure generation.
-
 - `src/features/projects/brochure/server/scraper.ts`
-  HTML fetching, text extraction, link normalization, and deduplication.
 
-- `src/features/projects/brochure/server/prompts.ts`
-  Prompt definitions and model constants.
+### Meeting Minutes Generator
+
+- `src/app/api/projects/meeting-minutes-ai/route.ts`
+- `src/features/projects/meeting-minutes/components/meeting-minutes-studio.tsx`
+- `src/features/projects/meeting-minutes/server/meeting-minutes-service.ts`
+- `src/features/projects/meeting-minutes/server/transcript.ts`
+- `src/features/projects/meeting-minutes/server/extract.ts`
+
+### Dispatch Assistant
+
+- `src/app/api/projects/home-services-dispatch/route.ts`
+- `src/features/projects/dispatch/components/dispatch-assistant.tsx`
+- `src/features/projects/dispatch/server/dispatch-service.ts`
+- `src/features/projects/dispatch/server/tools.ts`
+- `src/features/projects/dispatch/server/supabase.ts`
 
 ## Tech Stack
 
 - Next.js 16
 - React 19
 - TypeScript
-- shadcn/ui
 - Tailwind CSS v4
+- shadcn/ui
 - OpenAI SDK
+- Supabase
 - Cheerio
 - React Markdown
 
@@ -199,15 +237,32 @@ src/
 pnpm install
 ```
 
-### 2. Add environment variable
-
-Create root `.env` file:
+### 2. Create root `.env`
 
 ```env
-OPENAI_API_KEY=your_key_here
+OPENAI_API_KEY=your_openai_key
+NEXT_PUBLIC_SUPABASE_URL=your_supabase_project_url
+SUPABASE_SERVICE_ROLE_KEY=your_supabase_service_role_key
+DATABASE_URL=your_postgres_connection_string
 ```
 
-### 3. Run development server
+### 3. Set up database for dispatch project
+
+Required only for `Northline Home Services Dispatch Assistant`.
+
+```bash
+pnpm db:setup
+```
+
+Useful checks:
+
+```bash
+pnpm db:check
+pnpm db:tables
+pnpm db:counts
+```
+
+### 4. Start development server
 
 ```bash
 pnpm dev
@@ -215,39 +270,43 @@ pnpm dev
 
 Open `http://localhost:3000`
 
-## Usage
+## Environment Notes
 
-### Portfolio homepage
+- `AI Brochure Generator` needs `OPENAI_API_KEY`
+- `AI Meeting Minutes Generator` needs `OPENAI_API_KEY`
+- `Northline Home Services Dispatch Assistant` needs:
+  - `OPENAI_API_KEY`
+  - `NEXT_PUBLIC_SUPABASE_URL`
+  - `SUPABASE_SERVICE_ROLE_KEY`
+  - seeded database from `pnpm db:setup`
+- `DATABASE_URL` is used by local SQL setup scripts in `package.json`
 
-Visit homepage to see available LLM projects in grid layout.
+## How To Explore
 
-### Brochure Generator page
+### Portfolio pages
 
-Open `/projects/brochure-generator` and:
+- Home: `/`
+- All projects: `/projects`
 
-1. enter company name
-2. enter public website URL
-3. click `Generate brochure`
-4. watch markdown brochure stream into preview panel
+### Project demos
 
-### Build page
+- `/projects/brochure-generator`
+- `/projects/meeting-minutes-ai`
+- `/projects/home-services-dispatch`
 
-Open `/projects/brochure-generator/how-it-was-built` to review architecture, system boundaries, and implementation decisions.
+### Build-story pages
 
-## Scalability Strategy
+- `/projects/brochure-generator/how-it-was-built`
+- `/projects/meeting-minutes-ai/how-it-was-built`
+- `/projects/home-services-dispatch/how-it-was-built`
 
-As more projects are added, each one can follow same pattern:
+## Scalability Pattern
 
-1. add metadata to `src/content/projects.ts`
-2. add isolated feature folder under `src/features/projects/`
-3. plug project UI into dynamic route
-4. add dedicated build-story content
+To add another project later:
 
-This keeps portfolio additive and maintainable instead of turning into one large mixed codebase.
+1. add metadata in `src/content/projects.ts`
+2. add feature folder under `src/features/projects/`
+3. register overview, demo, and build sections in `src/features/projects/project-registry.ts`
+4. let shared dynamic routes render it automatically
 
-## Notes
-
-- current live project depends on public website structure and quality
-- scraping intentionally prioritizes readable prompt context over raw HTML fidelity
-- OpenAI calls happen server-side only
-- streamed output improves perceived latency for longer generations
+This keeps repo organized as portfolio grows from three demos to many.
