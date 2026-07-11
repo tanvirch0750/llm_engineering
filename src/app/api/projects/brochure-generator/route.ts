@@ -1,28 +1,28 @@
-import type { NextRequest } from "next/server";
+import type { NextRequest } from 'next/server';
 
-import { streamBrochure } from "@/features/projects/brochure/server/brochure-service";
+import { streamBrochure } from '@/features/projects/brochure/server/brochure-service';
 
 // Node runtime keeps third-party SDKs and scraping libraries straightforward.
-export const runtime = "nodejs";
+export const runtime = 'nodejs';
 
 // Small validator keeps route errors predictable before streaming starts.
 function validateInput(companyName: unknown, url: unknown) {
-  if (typeof companyName !== "string" || !companyName.trim()) {
-    throw new Error("Company name is required.");
+  if (typeof companyName !== 'string' || !companyName.trim()) {
+    throw new Error('Company name is required.');
   }
 
-  if (typeof url !== "string" || !url.trim()) {
-    throw new Error("Website URL is required.");
+  if (typeof url !== 'string' || !url.trim()) {
+    throw new Error('Website URL is required.');
   }
 
   try {
     const parsedUrl = new URL(url);
 
-    if (!["http:", "https:"].includes(parsedUrl.protocol)) {
-      throw new Error("Website URL must start with http or https.");
+    if (!['http:', 'https:'].includes(parsedUrl.protocol)) {
+      throw new Error('Website URL must start with http or https.');
     }
   } catch {
-    throw new Error("Website URL is invalid.");
+    throw new Error('Website URL is invalid.');
   }
 }
 
@@ -58,7 +58,8 @@ export async function POST(request: NextRequest) {
 
           controller.close();
         } catch (error) {
-          const message = error instanceof Error ? error.message : "Streaming failed.";
+          const message =
+            error instanceof Error ? error.message : 'Streaming failed.';
           controller.error(new Error(message));
         }
       },
@@ -66,12 +67,12 @@ export async function POST(request: NextRequest) {
 
     return new Response(stream, {
       headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "X-Content-Type-Options": "nosniff",
+        'Content-Type': 'text/plain; charset=utf-8',
+        'X-Content-Type-Options': 'nosniff',
       },
     });
   } catch (error) {
-    const message = error instanceof Error ? error.message : "Invalid request.";
+    const message = error instanceof Error ? error.message : 'Invalid request.';
 
     return Response.json({ error: message }, { status: 400 });
   }

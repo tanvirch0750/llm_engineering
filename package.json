@@ -7,6 +7,9 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "rag:worker": "tsx src/features/projects/rag/server/worker.ts",
+    "rag:db:schema": "tsx src/features/projects/rag/server/apply-schema.ts",
+    "rag:evaluation:recalculate": "tsx src/features/projects/rag/server/recalculate-evaluations.ts",
     "db:schema": "psql \"$DATABASE_URL\" -f src/features/projects/dispatch/content/supabase-schema.sql",
     "db:seed": "psql \"$DATABASE_URL\" -f src/features/projects/dispatch/content/supabase-seed.sql",
     "db:setup": "pnpm db:schema && pnpm db:seed",
@@ -16,6 +19,7 @@
   },
   "dependencies": {
     "@base-ui/react": "^1.6.0",
+    "@next/env": "16.2.9",
     "@supabase/supabase-js": "^2.108.2",
     "cheerio": "^1.2.0",
     "class-variance-authority": "^0.7.1",
@@ -28,6 +32,7 @@
     "next": "16.2.9",
     "next-themes": "^0.4.6",
     "openai": "^6.44.0",
+    "pg": "^8.22.0",
     "react": "19.2.4",
     "react-day-picker": "^10.0.1",
     "react-dom": "19.2.4",
@@ -43,11 +48,13 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.20.0",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
     "eslint-config-next": "16.2.9",
     "tailwindcss": "^4",
+    "tsx": "^4.23.0",
     "typescript": "^5"
   },
   "pnpm": {
